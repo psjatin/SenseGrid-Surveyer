@@ -1,8 +1,17 @@
-import type { NextRequest } from "next/server";
+import { NextResponse, type NextRequest } from "next/server";
 import { updateSession } from "./lib/supabase/middleware.js";
 
 export async function middleware(request: NextRequest) {
-  return updateSession(request);
+  try {
+    return await updateSession(request);
+  } catch (error) {
+    // Last-resort guard. `updateSession` already handles its own failures, but
+    // middleware must NEVER throw — an uncaught error on the Edge is a
+    // `MIDDLEWARE_INVOCATION_FAILED` 500 on every route. Fall through instead;
+    // server-side `requireUser()` remains the auth gate.
+    console.error("[middleware] unexpected error — passing request through:", error);
+    return NextResponse.next();
+  }
 }
 
 export const config = {
