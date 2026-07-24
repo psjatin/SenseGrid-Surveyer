@@ -46,6 +46,19 @@ export {
   type StatCardProps,
   type StatCardGroupProps,
 } from "./components/stat-card/stat-card.js";
+export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/tabs/tabs.js";
+export { Switch } from "./components/switch/switch.js";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogPortal,
+  DialogOverlay,
+  DialogClose,
+  DialogContent,
+  DialogTitle,
+  DialogDescription,
+  type DialogContentProps,
+} from "./components/dialog/dialog.js";
 
 /* Shell -------------------------------------------------------------------- */
 export {

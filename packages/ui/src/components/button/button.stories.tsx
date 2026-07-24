@@ -9,7 +9,16 @@ const meta = {
   argTypes: {
     variant: {
       control: "select",
-      options: ["primary", "outline", "secondary", "success", "destructive", "ghost", "link"],
+      options: [
+        "primary",
+        "outline",
+        "outline-primary",
+        "secondary",
+        "success",
+        "destructive",
+        "ghost",
+        "link",
+      ],
     },
     size: { control: "select", options: ["xs", "sm", "md", "lg", "icon"] },
     disabled: { control: "boolean" },
@@ -22,6 +31,9 @@ type Story = StoryObj<typeof meta>;
 
 export const Primary: Story = { args: { variant: "primary" } };
 export const Outline: Story = { args: { variant: "outline" } };
+export const OutlinePrimary: Story = {
+  args: { variant: "outline-primary", children: "Open workspace" },
+};
 export const Secondary: Story = { args: { variant: "secondary" } };
 export const Success: Story = { args: { variant: "success", children: "Approve" } };
 export const Destructive: Story = { args: { variant: "destructive", children: "Revoke" } };
@@ -33,6 +45,7 @@ export const AllVariants: Story = {
     <div className="flex flex-wrap items-center gap-3">
       <Button variant="primary">Save changes</Button>
       <Button variant="outline">Reject</Button>
+      <Button variant="outline-primary">Open workspace</Button>
       <Button variant="secondary">Filter</Button>
       <Button variant="success">Approve</Button>
       <Button variant="destructive">Revoke key</Button>

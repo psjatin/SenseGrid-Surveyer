@@ -18,6 +18,10 @@ import { cn } from "../../lib/utils.js";
  * - `outline`     — the default for everything else. White fill, hairline
  *                   border. This is the console's workhorse (Back, Reject,
  *                   Resolve, Generate Excel), not a rare "secondary" case.
+ * - `outline-primary` — an outline button that resolves toward the brand on
+ *                   hover (border and text go primary). Used where an outline
+ *                   action is also the *suggested* next step, e.g. "Open
+ *                   workspace" on a project row.
  * - `secondary`   — muted grey fill, no border. For dense toolbars where a
  *                   border would add too much line noise.
  * - `success`     — approve/confirm on review surfaces. Deliberately narrow: a
@@ -43,6 +47,8 @@ export const buttonVariants = cva(
         primary: "bg-primary text-primary-foreground shadow-card hover:bg-primary-hover",
         outline:
           "border border-border bg-card text-muted-foreground hover:border-border-strong hover:text-foreground",
+        "outline-primary":
+          "border border-border bg-card text-foreground hover:border-primary hover:text-primary",
         secondary: "bg-secondary text-secondary-foreground hover:bg-border",
         success: "bg-status-done text-primary-foreground hover:bg-status-done-hover",
         destructive: "bg-destructive text-destructive-foreground hover:bg-destructive/90",
