@@ -1,4 +1,4 @@
-import { BarChart3, FolderOpen, LayoutDashboard, Settings, Upload, Users } from "lucide-react";
+import { BarChart3, FolderOpen, LayoutDashboard, Settings, Users } from "lucide-react";
 import type { Route } from "next";
 import type { LucideIcon } from "lucide-react";
 
@@ -24,7 +24,6 @@ export const navItems: NavItem[] = [
   { href: "/projects", label: "Projects", icon: FolderOpen },
   { href: "/people", label: "People", icon: Users },
   { href: "/reports", label: "Reports", icon: BarChart3 },
-  { href: "/imports", label: "Imports", icon: Upload },
   { href: "/settings", label: "Settings", icon: Settings },
 ];
 
