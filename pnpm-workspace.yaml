@@ -1,0 +1,6 @@
+# All three apps are JavaScript/TypeScript and live in the same workspace, so
+# the dashboard and the surveyor app share `@sensegrid/contracts` and
+# `@sensegrid/domain` as real source dependencies — no codegen bridge.
+packages:
+  - "apps/*"
+  - "packages/*"

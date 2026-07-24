@@ -1,0 +1,56 @@
+{
+  "expo": {
+    "name": "SenseGrid Surveyor",
+    "slug": "sensegrid-surveyor",
+    "version": "0.0.0",
+    "platforms": ["ios", "android"],
+    "orientation": "portrait",
+    "scheme": "sensegrid",
+    "userInterfaceStyle": "light",
+    "newArchEnabled": true,
+    "splash": {
+      "resizeMode": "contain",
+      "backgroundColor": "#1E5EFF"
+    },
+    "assetBundlePatterns": ["**/*"],
+    "ios": {
+      "supportsTablet": false,
+      "bundleIdentifier": "io.sensegrid.surveyor",
+      "infoPlist": {
+        "NSLocationWhenInUseUsageDescription": "SenseGrid records where each survey response was captured, so supervisors can confirm it came from the assigned survey point.",
+        "NSCameraUsageDescription": "SenseGrid attaches photo evidence to survey responses, such as a vehicle photo for a commercial vehicle interview."
+      }
+    },
+    "android": {
+      "package": "io.sensegrid.surveyor",
+      "adaptiveIcon": {
+        "backgroundColor": "#1E5EFF"
+      },
+      "permissions": ["ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "CAMERA"]
+    },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      [
+        "expo-location",
+        {
+          "locationAlwaysAndWhenInUsePermission": "SenseGrid records where each survey response was captured, so supervisors can confirm it came from the assigned survey point."
+        }
+      ],
+      [
+        "expo-camera",
+        {
+          "cameraPermissionText": "SenseGrid attaches photo evidence to survey responses."
+        }
+      ]
+    ],
+    "experiments": {
+      "typedRoutes": true
+    },
+    "extra": {
+      "eas": {
+        "projectId": "00000000-0000-0000-0000-000000000000"
+      }
+    }
+  }
+}

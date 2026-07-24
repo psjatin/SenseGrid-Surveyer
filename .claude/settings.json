@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(rm -rf apps/surveyor-app/.expo apps/surveyor-app/dist node_modules/.cache)",
+      "Bash(pnpm exec *)",
+      "Bash(pnpm --filter @sensegrid/ui build-storybook)",
+      "Bash(pnpm -s format:check)",
+      "Bash(pnpm -s format)"
+    ]
+  }
+}

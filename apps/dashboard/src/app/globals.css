@@ -1,0 +1,26 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * The design system's shared base layer. Inlined by `postcss-import` before
+ * Tailwind runs, so its `@apply` / `@layer base` rules resolve against the
+ * directives above. Keeping these rules in packages/ui is what stops the app
+ * and Storybook from drifting apart.
+ *
+ * Token *values* come from `@sensegrid/ui/tokens.css`, imported first in
+ * layout.tsx.
+ */
+@import "@sensegrid/ui/base.css";
+
+/**
+ * Re-point the design system's font tokens at the families `next/font`
+ * generated in layout.tsx. This must come after tokens.css (it does — layout
+ * imports tokens.css before this file) so it wins the cascade. Everything
+ * downstream keeps using `font-sans` / `font-mono` and stays unaware that Next
+ * is what supplied the font.
+ */
+:root {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SFMono-Regular", monospace;
+}

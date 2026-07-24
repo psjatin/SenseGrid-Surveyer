@@ -1,0 +1,16 @@
+node_modules/
+dist/
+.next/
+.turbo/
+build/
+coverage/
+storybook-static/
+pnpm-lock.yaml
+
+# Claude Design export — reference spec, never reformat or lint
+docs/design/reference/
+
+# Expo / React Native build artifacts
+apps/surveyor-app/.expo/
+apps/surveyor-app/android/
+apps/surveyor-app/ios/

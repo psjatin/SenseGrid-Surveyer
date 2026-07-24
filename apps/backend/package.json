@@ -1,0 +1,38 @@
+{
+  "name": "@sensegrid/backend",
+  "version": "0.0.0",
+  "private": true,
+  "description": "SenseGrid OD Surveyer backend (NestJS). Shares zod contracts with the dashboard and React Native surveyor app; emits OpenAPI at /api/docs.",
+  "scripts": {
+    "build": "nest build",
+    "dev": "nest start --watch",
+    "start": "node dist/main.js",
+    "lint": "eslint .",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "clean": "rimraf dist .turbo coverage"
+  },
+  "dependencies": {
+    "@nestjs/common": "11.0.1",
+    "@nestjs/core": "11.0.1",
+    "@nestjs/platform-express": "11.0.1",
+    "@nestjs/swagger": "11.0.3",
+    "@sensegrid/contracts": "workspace:*",
+    "class-transformer": "0.5.1",
+    "class-validator": "0.14.1",
+    "reflect-metadata": "0.2.2",
+    "rxjs": "7.8.1"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "11.0.0",
+    "@nestjs/testing": "11.0.1",
+    "@sensegrid/config": "workspace:*",
+    "@types/express": "5.0.0",
+    "@types/node": "22.10.2",
+    "eslint": "9.17.0",
+    "rimraf": "6.0.1",
+    "typescript": "5.7.2",
+    "vitest": "2.1.8"
+  }
+}

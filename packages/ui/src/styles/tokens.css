@@ -1,0 +1,217 @@
+/**
+ * SenseGrid design tokens.
+ *
+ * Values are extracted from the Claude Design specification (SenseGrid Console).
+ * Every color is stored as **HSL channels without the `hsl()` wrapper** so that
+ * Tailwind can compose them with an alpha modifier (`bg-primary/90`). The
+ * Tailwind preset in `@sensegrid/config` is the only thing that reads them.
+ *
+ * This file is intentionally PLAIN CSS — no `@tailwind` directives and no
+ * `@layer`. That keeps it importable from any context (a Next.js app, Storybook,
+ * a test) without needing Tailwind in the same PostCSS pass. Consumers that run
+ * Tailwind own the `@layer base` rules that apply these tokens.
+ *
+ * RULE: never redefine a color in an app or a component. Change the token, or
+ * add a new one here. A hex literal outside this file is a bug.
+ */
+
+:root {
+  /* ------------------------------------------------------------------ *
+   * Surfaces
+   *
+   * The console is built on a three-level surface hierarchy:
+   *   background (#F7F8FA) — the page canvas
+   *   card       (#FFFFFF) — every panel, table, and the sidebar
+   *   subtle     (#FAFBFC) — table row hover, zebra striping
+   * ------------------------------------------------------------------ */
+  --background: 220 23% 97%; /* #F7F8FA */
+  --foreground: 217 22% 7%; /* #0E1116 */
+
+  --card: 0 0% 100%; /* #FFFFFF */
+  --card-foreground: 217 22% 7%; /* #0E1116 */
+
+  --popover: 0 0% 100%; /* #FFFFFF */
+  --popover-foreground: 217 22% 7%; /* #0E1116 */
+
+  --subtle: 210 25% 98%; /* #FAFBFC — row hover */
+
+  /* ------------------------------------------------------------------ *
+   * Brand
+   * ------------------------------------------------------------------ */
+  --primary: 223 100% 56%; /* #1E5EFF */
+  --primary-hover: 223 81% 46%; /* #164BD6 */
+  --primary-foreground: 0 0% 100%; /* #FFFFFF */
+  --primary-soft: 222 100% 97%; /* #EEF3FF — active nav, soft-filled pills */
+
+  /* ------------------------------------------------------------------ *
+   * Neutral text ramp
+   *
+   * Five deliberate steps. Picking the right one is most of what makes the
+   * console read as calm rather than noisy:
+   *   foreground      #0E1116 — headings, primary values
+   *   body            #3A414C — running text inside dense lists
+   *   muted-foreground #5A6472 — labels, secondary metadata
+   *   subtle-foreground #8B94A3 — captions, timestamps, column headers
+   *   faint           #9AA3B2 — placeholders, disabled text
+   * ------------------------------------------------------------------ */
+  --body: 217 13% 26%; /* #3A414C */
+  --muted: 216 22% 95%; /* #F1F3F6 — neutral chip fill */
+  --muted-foreground: 215 12% 40%; /* #5A6472 */
+  --subtle-foreground: 217 12% 59%; /* #8B94A3 */
+  --faint: 217 13% 65%; /* #9AA3B2 */
+
+  --accent: 216 22% 95%; /* #F1F3F6 — hover fill for nav/ghost */
+  --accent-foreground: 217 22% 7%; /* #0E1116 */
+
+  --secondary: 216 22% 95%; /* #F1F3F6 */
+  --secondary-foreground: 215 12% 40%; /* #5A6472 */
+
+  /* ------------------------------------------------------------------ *
+   * Lines
+   *
+   * Three weights, and they are not interchangeable:
+   *   border      #E7E9EE — outer edge of every card/panel
+   *   border-soft #EEF0F4 — section dividers *inside* a card (header rules)
+   *   divider     #F3F5F8 — row separators in a dense list
+   * ------------------------------------------------------------------ */
+  --border: 223 17% 92%; /* #E7E9EE */
+  --border-soft: 220 21% 95%; /* #EEF0F4 */
+  --divider: 216 26% 96%; /* #F3F5F8 */
+  --border-strong: 217 17% 82%; /* #C9CFD9 — hover emphasis */
+
+  --input: 218 19% 89%; /* #DDE1E8 — form control resting border */
+  --ring: 223 100% 56%; /* #1E5EFF — focus ring */
+
+  /* ------------------------------------------------------------------ *
+   * Status
+   *
+   * The console encodes survey state in five colors. Each has a solid value
+   * (dots, progress bars, map markers) and a `-soft` fill (pills, badges).
+   * `destructive` is aliased to `critical` for shadcn compatibility.
+   * ------------------------------------------------------------------ */
+  --status-active: 223 100% 56%; /* #1E5EFF */
+  --status-active-soft: 222 100% 97%; /* #EEF3FF */
+
+  --status-done: 142 76% 36%; /* #16A34A */
+  --status-done-hover: 142 72% 29%; /* #15803D */
+  --status-done-soft: 143 45% 94%; /* #EAF7EF */
+
+  --status-warning: 21 90% 48%; /* #EA580C */
+  --status-warning-soft: 25 85% 95%; /* #FDF0E7 */
+
+  --status-critical: 0 72% 51%; /* #DC2626 */
+  --status-critical-soft: 0 68% 95%; /* #FBEAEA */
+
+  --status-pending: 215 20% 65%; /* #94A3B8 */
+  --status-pending-soft: 216 22% 95%; /* #F1F3F6 */
+
+  --destructive: 0 72% 51%; /* #DC2626 */
+  --destructive-foreground: 0 0% 100%;
+
+  /* ------------------------------------------------------------------ *
+   * Shape
+   *
+   * The design uses a wider radius range than stock shadcn: 12–14px on
+   * panels, 8–9px on controls, and fully-round pills.
+   * ------------------------------------------------------------------ */
+  --radius: 0.5rem; /* 8px  — shadcn base; controls */
+  --radius-card: 0.75rem; /* 12px — panels, tables, stat cards */
+  --radius-panel: 0.875rem; /* 14px — modals, auth card */
+
+  /* ------------------------------------------------------------------ *
+   * Elevation — tinted with the foreground hue, never neutral black.
+   * ------------------------------------------------------------------ */
+  --shadow-card: 0 1px 2px rgb(14 17 22 / 0.04);
+  --shadow-raised: 0 2px 8px rgb(14 17 22 / 0.05);
+  --shadow-popover: 0 2px 10px rgb(14 17 22 / 0.05);
+  --shadow-overlay: 0 24px 64px rgb(14 17 22 / 0.24);
+  --shadow-brand: 0 8px 20px rgb(30 94 255 / 0.25);
+
+  /* ------------------------------------------------------------------ *
+   * Shell dimensions — the app frame is fixed, so these are tokens too.
+   * ------------------------------------------------------------------ */
+  --sidebar-width: 14rem; /* 224px */
+  --topbar-height: 3.375rem; /* 54px */
+
+  /* ------------------------------------------------------------------ *
+   * Typography
+   *
+   * Geist for UI, Geist Mono for anything the user compares digit by digit:
+   * ids, timestamps, coordinates, counts, percentages.
+   * The dashboard overrides these with next/font-generated families.
+   * ------------------------------------------------------------------ */
+  --font-sans: "Geist", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", monospace;
+}
+
+/**
+ * Dark theme.
+ *
+ * NOT part of the Claude Design specification — the console is specified
+ * light-only. This ramp is derived from the same hue family so the design
+ * system stays coherent if dark mode is ever prioritized. Treat it as
+ * provisional: it has not been design-reviewed and no page is signed off
+ * against it.
+ */
+.dark {
+  --background: 217 22% 7%;
+  --foreground: 220 23% 97%;
+
+  --card: 217 20% 10%;
+  --card-foreground: 220 23% 97%;
+
+  --popover: 217 20% 10%;
+  --popover-foreground: 220 23% 97%;
+
+  --subtle: 217 18% 13%;
+
+  --primary: 223 100% 63%;
+  --primary-hover: 223 100% 70%;
+  --primary-foreground: 217 22% 7%;
+  --primary-soft: 223 40% 18%;
+
+  --body: 217 15% 82%;
+  --muted: 217 18% 15%;
+  --muted-foreground: 217 13% 65%;
+  --subtle-foreground: 217 12% 55%;
+  --faint: 217 12% 45%;
+
+  --accent: 217 18% 15%;
+  --accent-foreground: 220 23% 97%;
+
+  --secondary: 217 18% 15%;
+  --secondary-foreground: 217 15% 82%;
+
+  --border: 217 16% 18%;
+  --border-soft: 217 16% 15%;
+  --divider: 217 16% 13%;
+  --border-strong: 217 14% 30%;
+
+  --input: 217 16% 22%;
+  --ring: 223 100% 63%;
+
+  --status-active: 223 100% 63%;
+  --status-active-soft: 223 40% 18%;
+
+  --status-done: 142 60% 45%;
+  --status-done-hover: 142 60% 52%;
+  --status-done-soft: 143 35% 15%;
+
+  --status-warning: 21 85% 55%;
+  --status-warning-soft: 25 45% 16%;
+
+  --status-critical: 0 72% 60%;
+  --status-critical-soft: 0 45% 17%;
+
+  --status-pending: 215 15% 50%;
+  --status-pending-soft: 217 18% 15%;
+
+  --destructive: 0 72% 60%;
+  --destructive-foreground: 217 22% 7%;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-raised: 0 2px 8px rgb(0 0 0 / 0.45);
+  --shadow-popover: 0 2px 10px rgb(0 0 0 / 0.5);
+  --shadow-overlay: 0 24px 64px rgb(0 0 0 / 0.65);
+  --shadow-brand: 0 8px 20px rgb(30 94 255 / 0.35);
+}

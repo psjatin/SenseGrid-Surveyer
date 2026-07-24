@@ -1,0 +1,13 @@
+/* Token values — plain CSS, no @tailwind directives of their own. */
+@import "../src/styles/tokens.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * The same base layer the dashboard uses. Storybook must not maintain its own
+ * copy — a Storybook that styles `body` differently from the app is a Storybook
+ * that lies about what shipped.
+ */
+@import "../src/styles/base.css";

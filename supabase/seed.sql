@@ -1,0 +1,2 @@
+-- Local seed data, applied by `supabase db reset`.
+-- Empty in the foundation sprint — seed rows are added alongside feature tables.

@@ -1,0 +1,3 @@
+# Timestamped SQL migrations live here (e.g. 20260101000000_init.sql).
+# Create one with: supabase migration new <name>
+# No schema is defined in the foundation sprint — tables arrive with features.

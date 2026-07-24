@@ -1,0 +1,90 @@
+/**
+ * Shared `@layer base` rules for the SenseGrid design system.
+ *
+ * Unlike `tokens.css`, this file DOES require Tailwind in the same PostCSS pass
+ * (it uses `@apply` and `@layer`). Every consumer that runs Tailwind imports it
+ * *after* its own `@tailwind base/components/utilities` directives:
+ *
+ *   apps/dashboard/src/app/globals.css
+ *   packages/ui/.storybook/preview.css
+ *
+ * It exists so those two cannot drift. Previously each maintained its own copy
+ * of the body/border rules, which is exactly how Storybook ends up lying about
+ * what the app looks like.
+ */
+
+@layer base {
+  /**
+   * Tailwind's preflight resets every border to `1px solid currentColor` but
+   * width 0. This makes `border` / `border-b` etc. pick up the design token
+   * instead of the text color.
+   */
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background font-sans text-foreground antialiased;
+  }
+
+  /**
+   * Focus is never removed, only restyled. Controls opt into the ring via
+   * `focus-visible:` variants in their own CVA definitions; this is the
+   * fallback for anything that forgets.
+   */
+  :focus-visible {
+    @apply outline-none ring-2 ring-ring/40;
+  }
+
+  ::placeholder {
+    @apply text-faint;
+  }
+
+  /**
+   * Scrollbars are styled to recede into the canvas — the console has a lot of
+   * scrollable panels and default chrome scrollbars dominate them.
+   * WebKit only; Firefox falls back to `scrollbar-color`.
+   */
+  * {
+    scrollbar-color: hsl(var(--border-strong)) transparent;
+  }
+
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    border-radius: 6px;
+    border: 3px solid transparent;
+    background-clip: content-box;
+    @apply bg-border-strong;
+  }
+
+  /**
+   * Tabular figures for anything the user scans as a column of numbers.
+   * Applied here rather than per-component so a mono class is always enough.
+   */
+  .font-mono {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum";
+  }
+}
+
+@layer utilities {
+  /**
+   * Respect the OS reduced-motion setting for the console's ambient animations
+   * (the live pulse dot, page fade-up). These are decorative; none of them
+   * convey information that is lost when they stop.
+   */
+  @media (prefers-reduced-motion: reduce) {
+    .animate-pulse-dot,
+    .animate-fade-up {
+      animation: none !important;
+    }
+  }
+}

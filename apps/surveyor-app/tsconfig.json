@@ -1,0 +1,31 @@
+{
+  "extends": "expo/tsconfig.base",
+  "compilerOptions": {
+    "strict": true,
+    "noUncheckedIndexedAccess": true,
+    "noImplicitOverride": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"],
+
+      // The workspace contains two copies of @types/react: 19.x for the
+      // Next.js dashboard (React 19) and 18.x here, because React Native 0.76
+      // requires React 18. Without these mappings TypeScript resolves both
+      // inside this project — react-native's own .d.ts files pick up one copy
+      // while our source picks up the other — and every RN component fails
+      // with "cannot be used as a JSX component".
+      //
+      // Forcing both specifiers at the app's own copy funnels all React type
+      // resolution, including inside node_modules, through a single version.
+      // Remove this when React Native supports React 19 and the versions
+      // converge.
+      "react": ["./node_modules/@types/react"],
+      "react-dom": ["./node_modules/@types/react-dom"]
+    }
+  },
+  "include": ["src/**/*.ts", "src/**/*.tsx", "*.js", ".expo/types/**/*.ts", "expo-env.d.ts"],
+  "exclude": ["node_modules", "dist", ".expo"]
+}

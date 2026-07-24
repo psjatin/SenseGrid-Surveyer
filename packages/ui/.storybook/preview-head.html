@@ -1,0 +1,18 @@
+<!--
+  Storybook-only font loading.
+
+  The dashboard self-hosts Geist through `next/font` and never touches a CDN.
+  Storybook has no equivalent, and adding a font pipeline to a dev-only tool is
+  not worth the build complexity — so it pulls Geist from Google Fonts here.
+
+  Consequence to be aware of: Storybook needs network access to render with the
+  correct typeface. Offline it falls back to the system sans stack, which will
+  make metrics look slightly off. That is a Storybook artifact, not a product
+  bug — the shipped app never depends on this.
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap"
+  rel="stylesheet"
+/>
