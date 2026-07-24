@@ -46,6 +46,15 @@ export {
   type StatCardProps,
   type StatCardGroupProps,
 } from "./components/stat-card/stat-card.js";
+export {
+  Breadcrumb,
+  BreadcrumbList,
+  BreadcrumbItem,
+  BreadcrumbLink,
+  BreadcrumbPage,
+  BreadcrumbSeparator,
+  type BreadcrumbLinkProps,
+} from "./components/breadcrumb/breadcrumb.js";
 export { Tabs, TabsList, TabsTrigger, TabsContent } from "./components/tabs/tabs.js";
 export { Switch } from "./components/switch/switch.js";
 export {
